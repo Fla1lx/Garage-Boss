@@ -21,14 +21,22 @@ namespace GarageBoss.Save
                 return SaveData.CreateNew(startingMoney, initialQueueCapacity);
             }
 
-            SaveData data = JsonUtility.FromJson<SaveData>(json);
-            if (data == null)
+            try
             {
+                SaveData data = JsonUtility.FromJson<SaveData>(json);
+                if (data == null)
+                {
+                    return SaveData.CreateNew(startingMoney, initialQueueCapacity);
+                }
+
+                data.Sanitize(startingMoney, initialQueueCapacity);
+                return data;
+            }
+            catch
+            {
+                Debug.LogWarning("Garage Boss save data is invalid. Starting a new MVP save.");
                 return SaveData.CreateNew(startingMoney, initialQueueCapacity);
             }
-
-            data.Sanitize(startingMoney, initialQueueCapacity);
-            return data;
         }
 
         public void Save(SaveData saveData)

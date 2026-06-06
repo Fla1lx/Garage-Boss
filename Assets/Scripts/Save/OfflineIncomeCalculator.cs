@@ -12,7 +12,8 @@ namespace GarageBoss.Save
             SaveData saveData,
             int serviceBayCount)
         {
-            if (config == null || saveData == null || saveData.LastExitUtcTicks <= 0)
+            long nowTicks = DateTime.UtcNow.Ticks;
+            if (config == null || saveData == null || saveData.LastExitUtcTicks <= 0 || saveData.LastExitUtcTicks > nowTicks)
             {
                 return OfflineIncomeResult.Empty;
             }
@@ -28,8 +29,8 @@ namespace GarageBoss.Save
 
             float repairSpeedMultiplier = 1f + saveData.RepairSpeedLevel * config.GetUpgradeDefinition(UpgradeType.RepairSpeed).EffectPerLevel;
             float incomeMultiplier = 1f + saveData.IncomeLevel * config.GetUpgradeDefinition(UpgradeType.Income).EffectPerLevel;
-            float averageReward = config.GetAverageBaseReward() * incomeMultiplier;
-            float averageDuration = config.GetAverageBaseDuration() / Mathf.Max(0.1f, repairSpeedMultiplier);
+            float averageReward = config.GetAverageBaseReward() * config.GetAverageCarRewardMultiplier() * incomeMultiplier;
+            float averageDuration = config.GetAverageBaseDuration() * config.GetAverageCarDurationMultiplier() / Mathf.Max(0.1f, repairSpeedMultiplier);
             float bayCount = Mathf.Max(1, serviceBayCount);
             float completedJobs = cappedSeconds / Mathf.Max(0.1f, averageDuration) * bayCount * config.OfflineEfficiency;
             int amount = Mathf.Max(0, Mathf.FloorToInt(completedJobs * averageReward));

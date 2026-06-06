@@ -105,6 +105,21 @@ namespace GarageBoss.Config
             return count == 0 ? 1f : total / count;
         }
 
+        public float GetAverageCarRewardMultiplier()
+        {
+            float total = 0f;
+            int count = 0;
+
+            foreach (CarType carType in Enum.GetValues(typeof(CarType)))
+            {
+                CarDefinition car = GetCarDefinition(carType);
+                total += car.RewardMultiplier;
+                count++;
+            }
+
+            return count == 0 ? 1f : Mathf.Max(0.1f, total / count);
+        }
+
         public float GetAverageBaseDuration()
         {
             float total = 0f;
@@ -114,6 +129,21 @@ namespace GarageBoss.Config
             {
                 WorkDefinition work = GetWorkDefinition(workType);
                 total += work.BaseDuration;
+                count++;
+            }
+
+            return count == 0 ? 1f : Mathf.Max(0.1f, total / count);
+        }
+
+        public float GetAverageCarDurationMultiplier()
+        {
+            float total = 0f;
+            int count = 0;
+
+            foreach (CarType carType in Enum.GetValues(typeof(CarType)))
+            {
+                CarDefinition car = GetCarDefinition(carType);
+                total += car.DurationMultiplier;
                 count++;
             }
 

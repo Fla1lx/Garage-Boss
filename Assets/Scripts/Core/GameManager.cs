@@ -50,6 +50,14 @@ namespace GarageBoss.Core
             }
         }
 
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus)
+            {
+                SaveGame();
+            }
+        }
+
         private void OnApplicationQuit()
         {
             SaveGame();

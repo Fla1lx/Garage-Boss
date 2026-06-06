@@ -29,6 +29,7 @@ namespace GarageBoss.Save
             RepairSpeedLevel = Mathf.Max(0, RepairSpeedLevel);
             IncomeLevel = Mathf.Max(0, IncomeLevel);
             QueueCapacityLevel = Mathf.Max(0, QueueCapacityLevel);
+            LastExitUtcTicks = Math.Max(0, LastExitUtcTicks);
 
             if (QueueCapacitySnapshot <= 0)
             {
