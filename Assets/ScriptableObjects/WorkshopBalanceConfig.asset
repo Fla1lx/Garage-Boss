@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968fb73ab85013247a9cc7f8d154f804, type: 3}
+  m_Name: WorkshopBalanceConfig
+  m_EditorClassIdentifier: 
+  startingMoney: 100
+  initialQueueCapacity: 3
+  carSpawnInterval: 3
+  offlineIncomeCapSeconds: 7200
+  offlineEfficiency: 0.35
+  workDefinitions:
+  - workType: 0
+    baseReward: 20
+    baseDuration: 5
+  - workType: 1
+    baseReward: 40
+    baseDuration: 8
+  - workType: 2
+    baseReward: 55
+    baseDuration: 10
+  - workType: 3
+    baseReward: 120
+    baseDuration: 20
+  carDefinitions:
+  - carType: 0
+    rewardMultiplier: 0.8
+    durationMultiplier: 0.9
+  - carType: 1
+    rewardMultiplier: 1
+    durationMultiplier: 1
+  - carType: 2
+    rewardMultiplier: 1.6
+    durationMultiplier: 1.2
+  upgradeDefinitions:
+  - upgradeType: 0
+    baseCost: 80
+    costMultiplier: 1.55
+    effectPerLevel: 0.15
+  - upgradeType: 1
+    baseCost: 100
+    costMultiplier: 1.6
+    effectPerLevel: 0.2
+  - upgradeType: 2
+    baseCost: 60
+    costMultiplier: 1.45
+    effectPerLevel: 1
