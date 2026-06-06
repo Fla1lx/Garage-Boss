@@ -179,7 +179,7 @@ namespace GarageBoss.UI
             rootRect.anchorMax = Vector2.one;
             rootRect.offsetMin = Vector2.zero;
             rootRect.offsetMax = Vector2.zero;
-            root.GetComponent<Image>().color = new Color(0.08f, 0.09f, 0.1f, 1f);
+            root.GetComponent<Image>().color = new Color(0.08f, 0.09f, 0.1f, 0.86f);
 
             GameObject content = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup));
             content.transform.SetParent(root.transform, false);
