@@ -17,6 +17,7 @@ namespace GarageBoss.Workshop
         public event Action<CarOrder, int> OrderCompleted;
 
         public int ServiceBayCount => serviceBays.Count;
+        public IReadOnlyList<ServiceBay> ServiceBays => serviceBays;
         public bool HasFreeBay => GetFreeBay() != null;
 
         public void Initialize(
@@ -28,7 +29,20 @@ namespace GarageBoss.Workshop
             queueManager = carQueueManager;
             economy = economyManager;
             upgrades = upgradeManager;
-            EnsureServiceBays();
+            LoadExistingServiceBays();
+            SetUnlockedServiceBayCount(upgrades.ServiceBayCount);
+            WorkshopChanged?.Invoke();
+        }
+
+        public void SetUnlockedServiceBayCount(int count)
+        {
+            int targetCount = Mathf.Max(1, count);
+
+            while (serviceBays.Count < targetCount)
+            {
+                CreateServiceBay(serviceBays.Count);
+            }
+
             WorkshopChanged?.Invoke();
         }
 
@@ -57,29 +71,39 @@ namespace GarageBoss.Workshop
                 return "Service Bay: Missing";
             }
 
-            return serviceBays[0].GetStatusText();
+            List<string> statuses = new List<string>(serviceBays.Count);
+            for (int i = 0; i < serviceBays.Count; i++)
+            {
+                statuses.Add(serviceBays[i].GetStatusText());
+            }
+
+            return string.Join("\n", statuses);
         }
 
-        private void EnsureServiceBays()
+        private void LoadExistingServiceBays()
         {
             ServiceBay[] existingBays = GetComponentsInChildren<ServiceBay>(true);
-
-            if (existingBays.Length == 0)
-            {
-                GameObject bayObject = new GameObject("Service Bay 1");
-                bayObject.transform.SetParent(transform, false);
-                existingBays = new[] { bayObject.AddComponent<ServiceBay>() };
-            }
 
             serviceBays.Clear();
             for (int i = 0; i < existingBays.Length; i++)
             {
-                ServiceBay bay = existingBays[i];
-                bay.Initialize($"Service Bay {i + 1}", economy, upgrades);
-                bay.StateChanged += HandleBayStateChanged;
-                bay.OrderCompleted += HandleOrderCompleted;
-                serviceBays.Add(bay);
+                RegisterServiceBay(existingBays[i], i);
             }
+        }
+
+        private void CreateServiceBay(int index)
+        {
+            GameObject bayObject = new GameObject($"Service Bay {index + 1}");
+            bayObject.transform.SetParent(transform, false);
+            RegisterServiceBay(bayObject.AddComponent<ServiceBay>(), index);
+        }
+
+        private void RegisterServiceBay(ServiceBay bay, int index)
+        {
+            bay.Initialize($"Service Bay {index + 1}", economy, upgrades);
+            bay.StateChanged += HandleBayStateChanged;
+            bay.OrderCompleted += HandleOrderCompleted;
+            serviceBays.Add(bay);
         }
 
         private ServiceBay GetFreeBay()

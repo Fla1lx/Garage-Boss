@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingMoney: 100
   initialQueueCapacity: 3
+  initialServiceBayCount: 1
   carSpawnInterval: 3
   offlineIncomeCapSeconds: 7200
   offlineEfficiency: 0.35
@@ -45,11 +46,19 @@ MonoBehaviour:
     baseCost: 80
     costMultiplier: 1.55
     effectPerLevel: 0.15
+    maxLevel: 0
   - upgradeType: 1
     baseCost: 100
     costMultiplier: 1.6
     effectPerLevel: 0.2
+    maxLevel: 0
   - upgradeType: 2
     baseCost: 60
     costMultiplier: 1.45
     effectPerLevel: 1
+    maxLevel: 0
+  - upgradeType: 3
+    baseCost: 250
+    costMultiplier: 2
+    effectPerLevel: 1
+    maxLevel: 1

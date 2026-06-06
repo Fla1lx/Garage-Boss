@@ -4,6 +4,7 @@ namespace GarageBoss.Economy
     {
         RepairSpeed,
         Income,
-        QueueCapacity
+        QueueCapacity,
+        ServiceBaySlots
     }
 }

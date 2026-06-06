@@ -10,7 +10,9 @@ namespace GarageBoss.Save
         public int RepairSpeedLevel;
         public int IncomeLevel;
         public int QueueCapacityLevel;
+        public int ServiceBaySlotsLevel;
         public int QueueCapacitySnapshot;
+        public int ServiceBayCountSnapshot;
         public long LastExitUtcTicks;
 
         public static SaveData CreateNew(int startingMoney, int initialQueueCapacity)
@@ -19,6 +21,7 @@ namespace GarageBoss.Save
             {
                 Money = Mathf.Max(0, startingMoney),
                 QueueCapacitySnapshot = Mathf.Max(1, initialQueueCapacity),
+                ServiceBayCountSnapshot = 1,
                 LastExitUtcTicks = 0
             };
         }
@@ -29,6 +32,7 @@ namespace GarageBoss.Save
             RepairSpeedLevel = Mathf.Max(0, RepairSpeedLevel);
             IncomeLevel = Mathf.Max(0, IncomeLevel);
             QueueCapacityLevel = Mathf.Max(0, QueueCapacityLevel);
+            ServiceBaySlotsLevel = Mathf.Max(0, ServiceBaySlotsLevel);
             LastExitUtcTicks = Math.Max(0, LastExitUtcTicks);
 
             if (QueueCapacitySnapshot <= 0)
@@ -36,7 +40,12 @@ namespace GarageBoss.Save
                 QueueCapacitySnapshot = Mathf.Max(1, fallbackQueueCapacity);
             }
 
-            if (Money == 0 && LastExitUtcTicks == 0 && RepairSpeedLevel == 0 && IncomeLevel == 0 && QueueCapacityLevel == 0)
+            if (ServiceBayCountSnapshot <= 0)
+            {
+                ServiceBayCountSnapshot = 1;
+            }
+
+            if (Money == 0 && LastExitUtcTicks == 0 && RepairSpeedLevel == 0 && IncomeLevel == 0 && QueueCapacityLevel == 0 && ServiceBaySlotsLevel == 0)
             {
                 Money = Mathf.Max(0, fallbackMoney);
             }

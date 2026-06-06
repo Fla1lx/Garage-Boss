@@ -93,6 +93,10 @@ namespace GarageBoss.Core
             {
                 Queue.SetMaxCapacity(Upgrades.QueueCapacity);
             }
+            else if (upgradeType == UpgradeType.ServiceBaySlots)
+            {
+                Workshop.SetUnlockedServiceBayCount(Upgrades.ServiceBayCount);
+            }
 
             SetMessage($"Purchased {upgradeType} upgrade.");
             SaveGame();
@@ -177,7 +181,9 @@ namespace GarageBoss.Core
                 RepairSpeedLevel = Upgrades.RepairSpeedLevel,
                 IncomeLevel = Upgrades.IncomeLevel,
                 QueueCapacityLevel = Upgrades.QueueCapacityLevel,
+                ServiceBaySlotsLevel = Upgrades.ServiceBaySlotsLevel,
                 QueueCapacitySnapshot = Upgrades.QueueCapacity,
+                ServiceBayCountSnapshot = Upgrades.ServiceBayCount,
                 LastExitUtcTicks = DateTime.UtcNow.Ticks
             };
         }

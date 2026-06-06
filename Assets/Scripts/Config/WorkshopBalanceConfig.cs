@@ -10,6 +10,7 @@ namespace GarageBoss.Config
     {
         [SerializeField, Min(0)] private int startingMoney = 100;
         [SerializeField, Min(1)] private int initialQueueCapacity = 3;
+        [SerializeField, Min(1)] private int initialServiceBayCount = 1;
         [SerializeField, Min(0.1f)] private float carSpawnInterval = 3f;
         [SerializeField, Min(60f)] private float offlineIncomeCapSeconds = 7200f;
         [SerializeField, Range(0f, 1f)] private float offlineEfficiency = 0.35f;
@@ -33,11 +34,13 @@ namespace GarageBoss.Config
         {
             new UpgradeDefinition(UpgradeType.RepairSpeed, 80, 1.55f, 0.15f),
             new UpgradeDefinition(UpgradeType.Income, 100, 1.6f, 0.2f),
-            new UpgradeDefinition(UpgradeType.QueueCapacity, 60, 1.45f, 1f)
+            new UpgradeDefinition(UpgradeType.QueueCapacity, 60, 1.45f, 1f),
+            new UpgradeDefinition(UpgradeType.ServiceBaySlots, 250, 2f, 1f, 1)
         };
 
         public int StartingMoney => startingMoney;
         public int InitialQueueCapacity => initialQueueCapacity;
+        public int InitialServiceBayCount => Mathf.Max(1, initialServiceBayCount);
         public float CarSpawnInterval => carSpawnInterval;
         public float OfflineIncomeCapSeconds => offlineIncomeCapSeconds;
         public float OfflineEfficiency => offlineEfficiency;
@@ -228,19 +231,23 @@ namespace GarageBoss.Config
         [SerializeField, Min(1)] private int baseCost;
         [SerializeField, Min(1f)] private float costMultiplier;
         [SerializeField, Min(0f)] private float effectPerLevel;
+        [SerializeField, Min(0)] private int maxLevel;
 
-        public UpgradeDefinition(UpgradeType upgradeType, int baseCost, float costMultiplier, float effectPerLevel)
+        public UpgradeDefinition(UpgradeType upgradeType, int baseCost, float costMultiplier, float effectPerLevel, int maxLevel = 0)
         {
             this.upgradeType = upgradeType;
             this.baseCost = baseCost;
             this.costMultiplier = costMultiplier;
             this.effectPerLevel = effectPerLevel;
+            this.maxLevel = maxLevel;
         }
 
         public UpgradeType UpgradeType => upgradeType;
         public int BaseCost => Mathf.Max(1, baseCost);
         public float CostMultiplier => Mathf.Max(1f, costMultiplier);
         public float EffectPerLevel => Mathf.Max(0f, effectPerLevel);
+        public int MaxLevel => Mathf.Max(0, maxLevel);
+        public bool HasMaxLevel => MaxLevel > 0;
 
         public static UpgradeDefinition DefaultFor(UpgradeType upgradeType)
         {
@@ -252,6 +259,8 @@ namespace GarageBoss.Config
                     return new UpgradeDefinition(upgradeType, 100, 1.6f, 0.2f);
                 case UpgradeType.QueueCapacity:
                     return new UpgradeDefinition(upgradeType, 60, 1.45f, 1f);
+                case UpgradeType.ServiceBaySlots:
+                    return new UpgradeDefinition(upgradeType, 250, 2f, 1f, 1);
                 default:
                     return new UpgradeDefinition(upgradeType, 80, 1.5f, 0.1f);
             }

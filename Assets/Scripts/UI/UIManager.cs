@@ -18,6 +18,7 @@ namespace GarageBoss.UI
         [SerializeField] private Button repairSpeedButton;
         [SerializeField] private Button incomeButton;
         [SerializeField] private Button queueCapacityButton;
+        [SerializeField] private Button serviceBaySlotsButton;
 
         private GameManager gameManager;
         private EconomyManager economy;
@@ -79,11 +80,13 @@ namespace GarageBoss.UI
             repairSpeedButton.onClick.RemoveAllListeners();
             incomeButton.onClick.RemoveAllListeners();
             queueCapacityButton.onClick.RemoveAllListeners();
+            serviceBaySlotsButton.onClick.RemoveAllListeners();
 
             sendCarButton.onClick.AddListener(() => gameManager.SendCarToBay());
             repairSpeedButton.onClick.AddListener(() => gameManager.PurchaseUpgrade(UpgradeType.RepairSpeed));
             incomeButton.onClick.AddListener(() => gameManager.PurchaseUpgrade(UpgradeType.Income));
             queueCapacityButton.onClick.AddListener(() => gameManager.PurchaseUpgrade(UpgradeType.QueueCapacity));
+            serviceBaySlotsButton.onClick.AddListener(() => gameManager.PurchaseUpgrade(UpgradeType.ServiceBaySlots));
         }
 
         private void Subscribe()
@@ -119,11 +122,13 @@ namespace GarageBoss.UI
             SetButtonText(repairSpeedButton, upgrades.GetUpgradeLabel(UpgradeType.RepairSpeed));
             SetButtonText(incomeButton, upgrades.GetUpgradeLabel(UpgradeType.Income));
             SetButtonText(queueCapacityButton, upgrades.GetUpgradeLabel(UpgradeType.QueueCapacity));
+            SetButtonText(serviceBaySlotsButton, upgrades.GetUpgradeLabel(UpgradeType.ServiceBaySlots));
 
             sendCarButton.interactable = queue.HasOrders && workshop.HasFreeBay;
             repairSpeedButton.interactable = upgrades.CanPurchase(UpgradeType.RepairSpeed);
             incomeButton.interactable = upgrades.CanPurchase(UpgradeType.Income);
             queueCapacityButton.interactable = upgrades.CanPurchase(UpgradeType.QueueCapacity);
+            serviceBaySlotsButton.interactable = upgrades.CanPurchase(UpgradeType.ServiceBaySlots);
         }
 
         private void SetMessage(string message)
@@ -145,7 +150,8 @@ namespace GarageBoss.UI
                 sendCarButton != null &&
                 repairSpeedButton != null &&
                 incomeButton != null &&
-                queueCapacityButton != null)
+                queueCapacityButton != null &&
+                serviceBaySlotsButton != null)
             {
                 return;
             }
@@ -195,11 +201,13 @@ namespace GarageBoss.UI
             moneyText = CreateText("Money Text", content.transform, 44, FontStyle.Bold);
             queueText = CreateText("Queue Text", content.transform, 34, FontStyle.Normal);
             bayStatusText = CreateText("Bay Status Text", content.transform, 34, FontStyle.Normal);
+            SetPreferredHeight(bayStatusText, 128f);
             messageText = CreateText("Message Text", content.transform, 30, FontStyle.Italic);
             sendCarButton = CreateButton("Send Car Button", content.transform, "Send Car To Bay");
             repairSpeedButton = CreateButton("Repair Speed Button", content.transform, "Repair Speed");
             incomeButton = CreateButton("Income Button", content.transform, "Income");
             queueCapacityButton = CreateButton("Queue Capacity Button", content.transform, "Queue Capacity");
+            serviceBaySlotsButton = CreateButton("Service Bay Slots Button", content.transform, "Service Bays");
         }
 
         private static void EnsureEventSystem()
@@ -296,6 +304,16 @@ namespace GarageBoss.UI
             if (label != null)
             {
                 label.text = text;
+            }
+        }
+
+        private static void SetPreferredHeight(Text text, float preferredHeight)
+        {
+            LayoutElement layout = text.GetComponent<LayoutElement>();
+            if (layout != null)
+            {
+                layout.minHeight = preferredHeight;
+                layout.preferredHeight = preferredHeight;
             }
         }
 

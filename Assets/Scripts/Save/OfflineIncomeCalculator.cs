@@ -31,7 +31,7 @@ namespace GarageBoss.Save
             float incomeMultiplier = 1f + saveData.IncomeLevel * config.GetUpgradeDefinition(UpgradeType.Income).EffectPerLevel;
             float averageReward = config.GetAverageBaseReward() * config.GetAverageCarRewardMultiplier() * incomeMultiplier;
             float averageDuration = config.GetAverageBaseDuration() * config.GetAverageCarDurationMultiplier() / Mathf.Max(0.1f, repairSpeedMultiplier);
-            float bayCount = Mathf.Max(1, serviceBayCount);
+            float bayCount = Mathf.Max(1, serviceBayCount, saveData.ServiceBayCountSnapshot);
             float completedJobs = cappedSeconds / Mathf.Max(0.1f, averageDuration) * bayCount * config.OfflineEfficiency;
             int amount = Mathf.Max(0, Mathf.FloorToInt(completedJobs * averageReward));
 
