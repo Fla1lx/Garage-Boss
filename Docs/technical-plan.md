@@ -18,15 +18,18 @@
 - `SaveManager`: PlayerPrefs JSON save/load.
 - `OfflineIncomeCalculator`: расчет дохода за время отсутствия, лимит 2 часа.
 - `UIManager`: runtime Canvas UI и обновление текстов/кнопок.
+- `WorkshopVisualController`: placeholder 3D/presenter слой, подписанный на события очереди и мастерской.
 
 ## Runtime flow
 
-`SampleScene` содержит `GarageBossRuntime` с `GameManager` и `MVP Canvas`. Если сцена будет очищена, `GameBootstrap` создаст `GameManager` автоматически при загрузке. `UIManager` достраивает Canvas, EventSystem, тексты и кнопки во время Play Mode.
+`SampleScene` содержит `GarageBossRuntime` с `GameManager` и `MVP Canvas`. Если сцена будет очищена, `GameBootstrap` создаст `GameManager` автоматически при загрузке. `UIManager` достраивает Canvas, EventSystem, тексты и кнопки во время Play Mode. `WorkshopVisualBootstrap` создает `WorkshopVisualController`, если он не размещен в сцене вручную.
 
-При старте `GameManager` загружает `SaveData`, применяет уровни улучшений, создает очередь, подготавливает ремонтный пост и начисляет offline income. При покупке улучшения или завершении заказа прогресс сохраняется. При паузе, потере фокуса и выходе игра сохраняет время последнего выхода.
+При старте `GameManager` загружает `SaveData`, применяет уровни улучшений, создает очередь, подготавливает доступные ремонтные посты и начисляет offline income. При покупке `ServiceBaySlots` `WorkshopManager` добавляет второй `ServiceBay`. При покупке улучшения или завершении заказа прогресс сохраняется. При паузе, потере фокуса и выходе игра сохраняет время последнего выхода.
 
 ## Расширение
 
 Для новых машин и работ нужно расширить enum-значения и баланс `WorkshopBalanceConfig`. Для будущего 3D слоя следует добавлять отдельные visual/presenter-компоненты, которые подписываются на события менеджеров и отображают состояние через prefab-ы из `Assets/Prefabs/Cars`, `Assets/Prefabs/Workshop`, `Assets/Prefabs/Characters`, `Assets/Prefabs/Environment`, материалы из `Assets/Materials/LowPoly` и модели из `Assets/Models`.
 
 Не следует переносить расчет денег, очереди, ремонта или улучшений в UI/visual-компоненты.
+
+`WorkshopVisualController` уже имеет поля для `carPlaceholderPrefab`, `serviceBayPlaceholderPrefab` и `environmentPlaceholderPrefab`. Если они не назначены, он строит временные объекты из Unity primitives.
